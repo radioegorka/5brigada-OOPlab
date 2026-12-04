@@ -1,13 +1,9 @@
 from app.domain.authorization import AuthorizationRequest
-from app.domain.decision_rules import FirstFailureRule
 from app.support.types import validate_authorization
 
 
 class AuthorizationService:
     def __init__(self, rule=None):
-        if rule is None:
-            rule = FirstFailureRule()
-
         self._rule = rule
 
     def authorize(self, request):
