@@ -1,5 +1,9 @@
 from app.services.authorization_service import AuthorizationService
-from app.domain.decision_rules import FirstFailureRule, PriorityFailureRule
+from app.domain.decision_rules import CollectFailuresRule
+
 
 def build_service(rule=None):
-    return AuthorizationService(FirstFailureRule() if rule is None else rule)
+    if rule is None:
+        rule = CollectFailuresRule()
+
+    return AuthorizationService(rule)
